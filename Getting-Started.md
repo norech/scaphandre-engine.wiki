@@ -2,11 +2,11 @@
 
 ## With the installer
 
-Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it in a new folder and then run `ScaphandreInstaller.exe`.
+Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it into a new folder and then run `ScaphandreInstaller.exe`.
 
 ## With command line
 
-Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it in a new folder and open a new command prompt window inside of this folder, then run the batch file with following command:
+Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it into a new folder and open a new command prompt window inside of this folder, then run the batch file with following command:
 ```bat
 install.bat <subnautica path>
 ```
