@@ -1,15 +1,6 @@
 # Install Scaphandre Engine
 
-## With the installer
-
-Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it into a new folder and then run `ScaphandreInstaller.exe`.
-
-## With command line
-
-Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it into a new folder and open a new command prompt window inside of this folder, then run the batch file with following command:
-```bat
-install.bat <subnautica path>
-```
+Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it into a new folder and then run `ScaphandreInstaller.exe`, locate your Subnautica installation using Browse folder and then click Install.
 
 # Your first mod
 
@@ -17,7 +8,7 @@ You may now want to create a mod. To do it, you will need Visual Studio 2017 or 
 
 You will need to create a shared library project targeting .NET Framework 3.5.
 
-After that, you will need to have the modding API, downloadable from [releases](https://github.com/norech/scaphandre-engine/releases), and extract all DLL files somewhere you know. In your new project, you will need to add references to those DLL.
+After that, you will need to have the modding API. You can get it using the `ScaphandreInstaller.exe`, by checking "Create Scaphandre Modding API archive" before clicking Install or Reinstall. After that, an archive named `ScaphandreModdingAPI.zip` will be created. Extract all the files from the archive somewhere you know. In your new project, you will need to add references to those `.dll` files.
 
 Now you will need to create a main class for your mod. It will be loaded by ScaphandreEngine and be the entry point of your mod.
 You should be sure that it extends `Mod` and have a `ModInfo` annotation like below.
@@ -61,6 +52,7 @@ namespace MyMod
         public override void Execute(Hashtable<string> args)
         {
             // The code here will be called when the command is executed
+            mod.Logger.Log("Hello World!");
         }
     }
 }
