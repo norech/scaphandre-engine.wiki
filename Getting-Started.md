@@ -50,7 +50,7 @@ using ScaphandreEngine;
 
 namespace MyMod
 {
-    public class CustomCommand : CommandHandler
+    public class CustomCommand : CommandBase
     {
         public override string GetName()
         {
