@@ -45,7 +45,6 @@ namespace MyMod
 To create a command, you will need to create a class extending `CommandHandler`. Your class should be like this: 
 
 ```csharp
-using System.Collections.Generic;
 using ScaphandreEngine;
 
 namespace MyMod
@@ -57,7 +56,7 @@ namespace MyMod
             return "custom";  // The command name
         }
 
-        public override void Execute(Hashtable<string> args)
+        public override void Execute(string[] args)
         {
             // The code here will be called when the command is executed
             mod.Logger.Log("Hello World!");
