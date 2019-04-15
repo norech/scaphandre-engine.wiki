@@ -2,7 +2,13 @@
 
 Download installer archive from [releases](https://github.com/norech/scaphandre-engine/releases), extract it into a new folder and then run `ScaphandreInstaller.exe`, locate your Subnautica installation using Browse folder and then click Install.
 
-# Your first mod
+## How to install a Scaphandre-compatible mod?
+
+You may find a `Mods` folder inside of Subnautica installation folder. Put mods `.dll` files inside of it.
+
+**DISCLAIMER:** We are not responsible of any damage made by mods you installed. Scaphandre Engine does not provide any kind of sandboxing for mods.
+
+# Create your first mod
 
 You may now want to create a mod. To do it, you will need Visual Studio 2017 or another IDE supporting the creation of projects using .NET Framework.
 
