@@ -46,6 +46,7 @@ To create a command, you will need to create a class extending `CommandHandler`.
 
 ```csharp
 using ScaphandreEngine;
+using ScaphandreEngine.CommandHandler;
 
 namespace MyMod
 {
@@ -87,6 +88,58 @@ namespace MyMod
             //...
 
             registry.RegisterCommand(new CustomCommand());
+            
+            //...
+        }
+    }
+}
+```
+
+## Listen to an event
+
+Scaphandre provides a way to listen for events when you need it and execute code. Events listeners are functions that you can place in any registered class instance but it requires you to add an `[ListenEvent]` tag and to have only one argument: the event you want to listen. Events need to extend `Event` (`ScaphandreEngine.Events.Event`).
+
+```csharp
+using ScaphandreEngine;
+using ScaphandreEngine.EventHandler;
+using ScaphandreEngine.Events;
+
+namespace MyMod
+{
+    public class CustomEventListener
+    {
+        Main mod = Mod.GetMod<Main>();
+
+        [ListenEvent]
+        public void OnLanguageChange(LanguageChangeEvent @event)
+        {
+            // The code here will be called when the event is triggered
+            mod.Logger.Log("You were in " + @event.PreviousLanguage + " and you are now in " + @event.Language + "!");
+        }
+    }
+}
+```
+
+Event listeners are not loaded fully automatically. You will need to register them into the registry of your mod using the `RegisterEvents` method of an `GameRegistry` instance. You can get one using `GameRegistry.ForMod(this)`.
+
+```csharp
+using ScaphandreEngine;
+
+namespace MyMod
+{
+    [ModInfo(
+        name="MyMod",
+        version="1.0.0"
+    )]
+    public class Main : Mod
+    {
+        public override void Initialize()
+        {
+            var registry = GameRegistry.ForMod(this);
+
+            //...
+
+            registry.RegisterEvents(new CustomEventListener());
             
             //...
         }
