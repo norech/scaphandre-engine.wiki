@@ -51,6 +51,8 @@ namespace MyMod
 {
     public class CustomCommand : CommandBase
     {
+        Main mod = Mod.GetMod<Main>();
+
         public override string GetName()
         {
             return "custom";  // The command name
